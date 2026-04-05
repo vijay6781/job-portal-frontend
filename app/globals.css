@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ink: #0a0a0f;
+    --surface: #0f0f1a;
+    --surface-2: #16162a;
+    --surface-3: #1e1e35;
+    --border: rgba(255,255,255,0.07);
+    --border-2: rgba(255,255,255,0.12);
+    --txt: #e8e8f0;
+    --txt-2: #9898b8;
+    --txt-3: #5a5a7a;
+    --accent: #6c63ff;
+    --accent-2: #ff6584;
+    --accent-3: #43e97b;
+    --accent-4: #f7971e;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--txt);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(108,99,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(108,99,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Glow orb */
+  body::after {
+    content: '';
+    position: fixed;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(108,99,255,0.07) 0%, transparent 70%);
+    top: -300px;
+    right: -200px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--ink); }
+  ::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 4px; }
+}
+
+@layer components {
+  /* ── Buttons ── */
+  .btn {
+    @apply inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium
+           transition-all duration-200 cursor-pointer border-none outline-none;
+  }
+
+  .btn-primary {
+    @apply bg-accent text-white;
+    box-shadow: 0 0 20px rgba(108,99,255,0.25);
+  }
+  .btn-primary:hover {
+    @apply -translate-y-px;
+    background: #7c74ff;
+    box-shadow: 0 4px 24px rgba(108,99,255,0.4);
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-txt-2;
+    border: 1px solid var(--border-2);
+  }
+  .btn-ghost:hover { @apply text-txt bg-surface-2; }
+
+  .btn-sm { @apply px-3 py-1.5 text-xs rounded-lg; }
+
+  /* ── Cards ── */
+  .card {
+    @apply rounded-2xl border;
+    background: var(--surface);
+    border-color: var(--border);
+  }
+
+  .card-hover {
+    @apply transition-all duration-200 cursor-pointer;
+  }
+  .card-hover:hover {
+    border-color: var(--border-2);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+  }
+
+  /* ── Form inputs ── */
+  .input {
+    @apply w-full px-3.5 py-2.5 rounded-xl text-sm text-txt outline-none
+           transition-all duration-200 font-sans;
+    background: var(--surface-2);
+    border: 1px solid var(--border-2);
+  }
+  .input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(108,99,255,0.12);
+  }
+  .input::placeholder { color: var(--txt-3); }
+
+  /* ── Skill pill ── */
+  .skill-pill {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono;
+    background: rgba(108,99,255,0.1);
+    border: 1px solid rgba(108,99,255,0.25);
+    color: #a89fff;
+  }
+
+  /* ── Skill tag (compact) ── */
+  .skill-tag {
+    @apply px-2 py-0.5 rounded-md text-xs font-mono;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--txt-2);
+  }
+  .skill-tag.matched {
+    background: rgba(108,99,255,0.1);
+    border-color: rgba(108,99,255,0.25);
+    color: #a89fff;
+  }
+
+  /* ── Badge ── */
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  /* ── Filter chip ── */
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm
+           transition-all duration-150 cursor-pointer whitespace-nowrap;
+    background: var(--surface);
+    border: 1px solid var(--border-2);
+    color: var(--txt-2);
+  }
+  .chip:hover, .chip.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(108,99,255,0.08);
+  }
+
+  /* ── Sidebar item ── */
+  .sidebar-item {
+    @apply flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium
+           transition-all duration-150 cursor-pointer;
+    color: var(--txt-2);
+    border: 1px solid transparent;
+  }
+  .sidebar-item:hover {
+    background: var(--surface-2);
+    color: var(--txt);
+  }
+  .sidebar-item.active {
+    background: rgba(108,99,255,0.12);
+    color: var(--accent);
+    border-color: rgba(108,99,255,0.2);
+  }
+
+  /* ── Icon button ── */
+  .icon-btn {
+    @apply w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-150
+           cursor-pointer text-sm;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--txt-2);
+  }
+  .icon-btn:hover { border-color: var(--border-2); color: var(--txt); }
+  .icon-btn.active-save { color: #43e97b; background: rgba(67,233,123,0.08); border-color: rgba(67,233,123,0.3); }
+  .icon-btn.active-apply { color: var(--accent); background: rgba(108,99,255,0.08); border-color: rgba(108,99,255,0.3); }
+
+  /* ── Section title ── */
+  .section-title {
+    @apply text-xs font-semibold uppercase tracking-widest;
+    color: var(--txt-3);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-accent { box-shadow: 0 0 20px rgba(108,99,255,0.3); }
+
+  .border-subtle { border: 1px solid var(--border); }
+  .border-visible { border: 1px solid var(--border-2); }
+
+  .bg-surface { background: var(--surface); }
+  .bg-surface-2 { background: var(--surface-2); }
+  .bg-surface-3 { background: var(--surface-3); }
+
+  .text-muted { color: var(--txt-2); }
+  .text-faint { color: var(--txt-3); }
+}
